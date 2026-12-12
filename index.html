@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching IELTS — Just Speak</title>
+<link rel="icon" href="assets/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- reusable symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-fb" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M19.6 29V19.3h3.2l.5-3.8h-3.7v-2.4c0-1.1.3-1.8 1.9-1.8h2V7.9c-.3 0-1.5-.2-2.9-.2-2.9 0-4.9 1.8-4.9 5v2.8h-3.2v3.8h3.2V29z" fill="var(--sym-bg,#00a982)"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M21.7 8.5c.4 2.3 1.9 3.9 4.3 4.1v3.3c-1.6.1-3-.4-4.3-1.3v6.2c0 4-3.5 6.4-7 5.6-3.9-.9-5.2-5.6-2.6-8.3 1.2-1.3 3-1.9 4.9-1.6v3.4c-.5-.1-1-.2-1.5-.1-1.4.2-2.3 1.4-2 2.8.4 1.8 2.8 2.4 4 1 .4-.5.5-1.1.5-1.7V8.5z" fill="var(--sym-bg,#00a982)"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><rect x="9.5" y="9.5" width="17" height="17" rx="5" fill="none" stroke="var(--sym-bg,#00a982)" stroke-width="2.4"/><circle cx="18" cy="18" r="4" fill="none" stroke="var(--sym-bg,#00a982)" stroke-width="2.4"/><circle cx="22.6" cy="13.4" r="1.3" fill="var(--sym-bg,#00a982)"/></symbol>
+    <symbol id="i-yt" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><rect x="8.5" y="11.5" width="19" height="13" rx="4" fill="var(--sym-bg,#00a982)"/><path d="M16 14.8v6.4l5.4-3.2z" fill="currentColor"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 48 48"><path d="M8 24h30M28 13l11 11-11 11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="viewport">
+<main class="stage" id="stage" data-theme="green">
+  <div class="progress" id="progress"></div>
+  <img class="brand" id="brand" src="assets/img/logo.png" alt="Just Speak">
+  <div class="pager" id="pager"></div>
+
+  <!-- ===================== 1 · COVER ===================== -->
+  <section class="slide green" data-theme="green" data-brand="top">
+    <svg class="sunburst" viewBox="-100 -100 200 200" aria-hidden="true" data-sunburst></svg>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;position:relative">
+      <p class="eyebrow r">Just Speak · IELTS Workshop</p>
+      <h1 class="t-xxl r" style="margin-top:32px">Teaching<br>IELTS</h1>
+    </div>
+    <svg class="swoosh" viewBox="0 0 1920 360" preserveAspectRatio="none" aria-hidden="true">
+      <path class="r" d="M0 360V250C380 120 980 60 1920 140V360Z" fill="rgba(255,255,255,.1)"/>
+    </svg>
+    <div class="socials r" style="position:relative;--sym-bg:#00a982;color:#fff">
+      <span><svg><use href="#i-fb"/></svg>Just Speak Indonesia</span>
+      <span><svg><use href="#i-tt"/></svg>justspeak.id</span>
+      <span><svg><use href="#i-ig"/></svg>justspeak.id</span>
+      <span><svg><use href="#i-yt"/></svg>Just Speak</span>
+    </div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section class="slide dark" data-theme="dark">
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+      <p class="eyebrow r">Opening question</p>
+      <h2 class="t-xl r" style="margin-top:52px;font-weight:300;letter-spacing:-.045em">What does it take<br>to be a <b class="w8" style="color:var(--g-bright)">great</b> educator?</h2>
+    </div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">The three pillars</p>
+    <div class="grow pillars middle" style="margin-top:52px">
+      <article class="card pillar r">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 14l7 2 3 12 8 4 11-6 9 9-6 11 4 8 12 3v14l-12 3-4 8 6 11-9 9-11-6-8 4-3 12H53l-3-12-8-4-11 6-9-9 6-11-4-8-12-3V53l12-3 4-8-6-11 9-9 11 6 8-4 3-12z"/><circle cx="60" cy="60" r="16"/></svg>
+        <h3 class="t-m w8">Materials</h3>
+        <p class="t-s2 muted" style="margin-top:20px">Grammar, phonetics, reading, listening, texts, writing, speaking, intonation, etc.</p>
+      </article>
+      <article class="card pillar r">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M60 102S14 74 14 42c0-14 11-24 24-24 9 0 17 5 22 13 5-8 13-13 22-13 13 0 24 10 24 24 0 32-46 60-46 60z"/></svg>
+        <h3 class="t-m w8">Hearts</h3>
+        <p class="t-s2 muted" style="margin-top:20px">Kindness, empathy, hospitality, motivation, role models, manner, etc.</p>
+      </article>
+      <article class="card pillar r">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="38" r="16"/><path d="M30 98c0-17 13-30 30-30s30 13 30 30"/><circle cx="24" cy="52" r="10"/><path d="M6 96c0-11 8-20 18-20 4 0 7 1 10 3"/><circle cx="96" cy="52" r="10"/><path d="M114 96c0-11-8-20-18-20-4 0-7 1-10 3"/></svg>
+        <h3 class="t-m w8">Pedagogy</h3>
+        <p class="t-s2 muted" style="margin-top:20px">Effective communication, handle conflicts, managing class’ dynamics, etc.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section class="slide white" data-theme="light" data-brand="off">
+    <p class="eyebrow r">How people learn</p>
+    <h2 class="t-l r accent" style="margin-top:32px">Universal<br>Steps of<br>Learning</h2>
+    <div class="stairs">
+      <div class="stair r up" style="left:1060px;height:640px;background:#2fd4a7"><b>Master</b>memiliki keahlian</div>
+      <div class="stair r up" style="left:820px;height:480px;background:#00bf92"><b>Implement</b>bisa mengimplementasikan</div>
+      <div class="stair r up" style="left:580px;height:320px;background:#00a982"><b>Knowledgeable</b>sekedar tau konsepnya</div>
+      <div class="stair r up" style="left:340px;height:160px;background:#007a5e"><b>Ignorant</b>gak tahu</div>
+    </div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section class="slide green" data-theme="green">
+    <svg viewBox="0 0 400 400" style="position:absolute;left:-60px;top:-160px;width:560px;opacity:.45" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
+      <path class="r" d="M60 0v160a140 140 0 0 0 280 0V0"/><path class="r" d="M90 0v160a110 110 0 0 0 220 0V0"/><path class="r" d="M120 0v160a80 80 0 0 0 160 0V0"/><path class="r" d="M150 0v160a50 50 0 0 0 100 0V0"/>
+    </svg>
+    <div class="grow phi middle" style="position:relative">
+      <div>
+        <h2 class="t-xxl r">IELTS,</h2>
+      </div>
+      <div class="stack">
+        <p class="t-m r w8">International English Language Testing System.</p>
+        <p class="t-s r muted">IELTS is recognized and accepted by over <b style="color:#fff">9,000 organizations</b> worldwide, including universities, employers, professional bodies, immigration authorities and other government agencies.</p>
+        <p class="t-s r muted">For a list of organizations that accept IELTS scores, visit <b style="color:#fff">www.ielts.org/recognition</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi" style="align-items:stretch">
+      <div style="display:flex;flex-direction:column;justify-content:center" class="stack-l">
+        <p class="eyebrow r">The level of the test</p>
+        <p class="t-m r">There is <b class="accent">no</b> such thing as a <b>pass or fail</b> in IELTS.</p>
+        <p class="t-s r muted">Results are reported as band scores on a scale from <b style="color:var(--ink)">1</b> (the lowest) to <b style="color:var(--ink)">9</b> (the highest).</p>
+      </div>
+      <div class="ladder" style="align-content:center">
+        <div class="rung"><span class="n r">9</span><div class="bar r grow-x" style="width:100%">Expert user</div></div>
+        <div class="rung"><span class="n r">8</span><div class="bar r grow-x" style="width:92%">Very good user</div></div>
+        <div class="rung"><span class="n r">7</span><div class="bar r grow-x" style="width:84%">Good user</div></div>
+        <div class="rung"><span class="n r">6</span><div class="bar r grow-x" style="width:76%">Competent user</div></div>
+        <div class="rung"><span class="n r">5</span><div class="bar r grow-x" style="width:68%">Modest user</div></div>
+        <div class="rung"><span class="n r">4</span><div class="bar r grow-x" style="width:60%">Limited user</div></div>
+        <div class="rung"><span class="n r">3</span><div class="bar r grow-x" style="width:52%">Extremely limited user</div></div>
+        <div class="rung"><span class="n r">2</span><div class="bar r grow-x" style="width:44%">Intermittent user</div></div>
+        <div class="rung"><span class="n r">1</span><div class="bar r grow-x" style="width:36%">Non user</div></div>
+        <div class="rung"><span class="n r">0</span><div class="bar r grow-x" style="width:max-content;background:#f2f2f4;color:var(--ink-2)">Did not attempt the test</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 7 ===================== -->
+  <section class="slide" data-theme="light">
+    <div class="grow phi">
+      <div class="stack">
+        <p class="eyebrow r">Benchmark</p>
+        <h2 class="t-l r">Where IELTS sits</h2>
+        <p class="t-s r muted">IELTS bands mapped to CEFR levels, TOEFL and Cambridge exams.</p>
+      </div>
+      <div class="frame r pop" style="height:840px"><img class="zoomable" src="assets/img/cefr.png" alt="IELTS, CEFR, TOEFL and Cambridge comparison chart"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 8 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Two versions</p>
+    <h2 class="t-l r" style="margin-top:20px">IELTS Academic <span class="light muted">vs</span> General Training</h2>
+    <div class="grow versus" style="margin-top:84px">
+      <div class="vs-col acad r from-left">
+        <h3>IELTS Academic</h3>
+        <ul><li>People who are applying to higher education</li><li>Professional programs in an English-speaking country</li><li>Postsecondary education</li></ul>
+      </div>
+      <div class="vs-mid r pop">vs</div>
+      <div class="vs-col gen r from-right">
+        <h3>General IELTS</h3>
+        <ul><li>Travel to English-speaking nations</li><li>Training programs</li><li>Job opportunity</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Skill by skill</p>
+    <h2 class="t-l r" style="margin-top:20px">Academic <span class="light muted">vs</span> General</h2>
+    <div class="grow" style="margin-top:52px">
+      <table class="grid">
+        <thead><tr class="r"><th>Category</th><th>IELTS Academic</th><th>IELTS General</th></tr></thead>
+        <tbody>
+          <tr class="r"><td>Reading</td><td class="t-s2">Focuses on academic texts, complex passages, specialized vocabulary.</td><td class="t-s2">Includes texts of general interest, straightforward passages, and covers various topics.</td></tr>
+          <tr class="r"><td>Writing</td><td class="t-s2"><b>Task 1</b> — Analyze and describe visual information.<br><b>Task 2</b> — Write an essay with a clear argument.</td><td class="t-s2"><b>Task 1</b> — Write a letter based on a given situation.<br><b>Task 2</b> — Write an essay expressing opinions.</td></tr>
+          <tr class="r"><td>Listening</td><td class="t-s2">Assesses understanding of lectures, academic discussions, and conversations on academic subjects.</td><td class="t-s2">Focuses on everyday situations, conversations, and monologues on common topics.</td></tr>
+          <tr class="r"><td>Speaking</td><td class="t-s2" colspan="2">Same for both — candidates engage in one-on-one conversations, evaluated on communication skills, expressing opinions, and discussing various topics.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== 10 · LISTENING ===================== -->
+  <section class="slide green divider" data-theme="green">
+    <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".5" aria-hidden="true"><circle class="r pop" cx="100" cy="100" r="98"/><circle class="r pop" cx="100" cy="100" r="78"/><circle class="r pop" cx="100" cy="100" r="58"/><circle class="r pop" cx="100" cy="100" r="38"/></svg>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;position:relative">
+      <p class="num r">01</p>
+      <h2 class="word r" style="margin-top:32px">Listening</h2>
+      <p class="t-m light r" style="margin-top:32px">section</p>
+    </div>
+  </section>
+
+  <!-- ===================== 11 ===================== -->
+  <section class="slide" data-theme="light">
+    <p class="eyebrow r">IELTS listening section</p>
+    <div style="display:flex;align-items:baseline;gap:32px;margin-top:20px" class="r">
+      <h2 class="t-l">4 Listening Tasks</h2><span class="chip">30 minutes</span>
+    </div>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:52px">
+      <div class="flow">
+        <div class="card rec r"><p class="k">Recording 1</p><p class="q">Q 1–10</p><p class="tag">‘Real-life’ <i>conversation</i></p></div>
+        <div class="card rec r"><p class="k">Recording 2</p><p class="q">Q 11–20</p><p class="tag">‘Real-life’ <i>monologue</i></p></div>
+        <div class="card rec r"><p class="k">Recording 3</p><p class="q">Q 21–30</p><p class="tag">‘Academic’ <i>conversation</i></p></div>
+        <div class="card rec r"><p class="k">Recording 4</p><p class="q">Q 31–40</p><p class="tag">‘Academic’ <i>monologue</i></p></div>
+      </div>
+      <div class="transfer r"><span class="t-m w8">Transfer answers</span><span class="t-m light">10 minutes</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi" style="grid-template-columns:1fr 1.618fr">
+      <div class="stack">
+        <p class="eyebrow r">Scoring</p>
+        <h2 class="t-l r">Correct answers <span class="accent">→</span> band score</h2>
+        <p class="t-s r muted">40 questions, converted to a band from 1 to 9.</p>
+      </div>
+      <div class="scores">
+        <div class="score r"><span>40–39</span><b>9</b></div>
+        <div class="score r"><span>22–19</span><b>5.5</b></div>
+        <div class="score r"><span>38–37</span><b>8.5</b></div>
+        <div class="score r"><span>18–15</span><b>5</b></div>
+        <div class="score r"><span>36–35</span><b>8</b></div>
+        <div class="score r"><span>14–13</span><b>4.5</b></div>
+        <div class="score r"><span>34–33</span><b>7.5</b></div>
+        <div class="score r"><span>12–10</span><b>4</b></div>
+        <div class="score r"><span>32–30</span><b>7</b></div>
+        <div class="score r"><span>9–8</span><b>3.5</b></div>
+        <div class="score r"><span>29–27</span><b>6.5</b></div>
+        <div class="score r"><span>7–6</span><b>3</b></div>
+        <div class="score r"><span>26–23</span><b>6</b></div>
+        <div class="score r"><span>5–4</span><b>2.5</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 13 ===================== -->
+  <section class="slide" data-theme="light">
+    <p class="eyebrow r">Listening · what the paper looks like</p>
+    <div class="grow fan" style="margin-top:32px">
+      <div class="frame r" style="transform-origin:bottom"><img class="zoomable" src="assets/img/listen-p1.png" alt="Listening Part 1 questions 1–10"></div>
+      <div class="frame r"><img class="zoomable" src="assets/img/listen-p2.png" alt="Listening questions 11–15"></div>
+      <div class="frame r"><img class="zoomable" src="assets/img/listen-p3.png" alt="Listening map labelling questions 16–20"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 14 ===================== -->
+  <section class="slide" data-theme="light">
+    <p class="eyebrow r">Listening · question formats</p>
+    <div class="grow fan" style="margin-top:32px">
+      <div class="frame r"><img class="zoomable" src="assets/img/listen-p4.png" alt="Choose TWO letters questions" style="max-height:600px"></div>
+      <div class="frame r"><img class="zoomable" src="assets/img/listen-p5.png" alt="Matching opinions questions 25–30" style="max-height:640px"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 15 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi" style="grid-template-columns:1fr 1.618fr">
+      <div class="stack">
+        <h2 class="t-l r">Best<br>Practices</h2>
+        <p class="t-s r accent" style="font-weight:700">for listening section</p>
+      </div>
+      <div class="practices">
+        <div class="practice r"><span class="n">01</span><p>Read and <b>understand</b> every instruction written</p></div>
+        <div class="practice r"><span class="n">02</span><p><b>Interpret</b> the questions when the time is given (test takers are allowed to make notes on paper)</p></div>
+        <div class="practice r"><span class="n">03</span><p>When listening, <b>play a mental movie</b> resembling the situation. Test takers are allowed to close their eyes while imagining things</p></div>
+        <div class="practice r"><span class="n">04</span><p>When the part comes, answer <b>calmly</b>. Don’t rush. IELTS provides sufficient time to write the answer by stalling the dialogue/monologue</p></div>
+        <div class="practice r"><span class="n">05</span><p>Pay attention to your <b>spelling</b> — not paying attention COULD BE FATAL</p></div>
+        <div class="practice r"><span class="n">06</span><p><b>ONLY</b> practice using IELTS questions provided by Cambridge, IDP, or British Council. Practice until you get your desired score <b>3 times in a row</b>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 16 ===================== -->
+  <section class="slide dark" data-theme="dark">
+    <div class="grow tc" style="display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <h2 class="t-xl outline r pop" style="-webkit-text-stroke-color:var(--g-bright)">Let’s Practice!</h2>
+      <p class="t-m light r" style="margin-top:52px;color:var(--g-bright)">Listen carefully!</p>
+    </div>
+  </section>
+
+  <!-- ===================== 17 ===================== -->
+  <section class="slide" data-theme="light">
+    <div class="grow phi-r">
+      <div class="frame r pop" style="padding:40px"><img class="zoomable" src="assets/img/buckworth.png" alt="Buckworth Conservation Group — questions 1–5" style="width:100%"></div>
+      <div class="stack-l">
+        <div class="stack-s">
+          <p class="eyebrow r">Practice · Part 1</p>
+          <h2 class="t-l r">Buckworth Conservation Group</h2>
+        </div>
+        <div class="card r" style="padding:32px;display:flex;gap:32px;align-items:center">
+          <img src="assets/img/audio-qr.png" alt="QR code for the listening test audio" style="width:200px;border-radius:12px">
+          <div><p class="t-s w8">Listening test audio</p><p class="t-xs muted">Scan to play</p></div>
+        </div>
+        <p class="t-xs muted r">Source: Cambridge 17, Test 1</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 18 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi">
+      <div class="stack">
+        <h2 class="t-xl r accent">Answers</h2>
+        <p class="hint r">Tap each line to reveal · press <b>R</b> to reveal all</p>
+      </div>
+      <div class="answers">
+        <div class="answer r"><span class="n">1</span><span class="w">LITTER</span></div>
+        <div class="answer r"><span class="n">2</span><span class="w">DOGS</span></div>
+        <div class="answer r"><span class="n">3</span><span class="w">INSECTS</span></div>
+        <div class="answer r"><span class="n">4</span><span class="w">BUTTERFLIES</span></div>
+        <div class="answer r"><span class="n">5</span><span class="w">WALL</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 19 · READING ===================== -->
+  <section class="slide green divider" data-theme="green">
+    <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".5" aria-hidden="true"><circle class="r pop" cx="100" cy="100" r="98"/><circle class="r pop" cx="100" cy="100" r="78"/><circle class="r pop" cx="100" cy="100" r="58"/><circle class="r pop" cx="100" cy="100" r="38"/></svg>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;position:relative">
+      <p class="num r">02</p>
+      <h2 class="word r" style="margin-top:32px">Reading</h2>
+      <p class="t-m light r" style="margin-top:32px">section</p>
+    </div>
+  </section>
+
+  <!-- ===================== 20 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Reading section</p>
+    <h2 class="t-l r" style="margin-top:20px">The format, at a glance</h2>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;gap:84px">
+      <div class="stats">
+        <div class="stat r"><p class="v">60</p><p class="k">minutes</p><p class="s">No extra transfer time</p></div>
+        <div class="stat r"><p class="v">40</p><p class="k">questions</p><p class="s">A variety of question types</p></div>
+        <div class="stat r"><p class="v">3</p><p class="k">sections</p><p class="s">Test parts</p></div>
+        <div class="stat r"><p class="v sm">2,150–2,750</p><p class="k">words</p><p class="s">Total text length</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 21–25 · question types ===================== -->
+  <section class="slide" data-theme="light">
+    <div class="grow phi">
+      <div class="stack"><p class="eyebrow r">Question type · 1 / 5</p><h2 class="t-l r">True<br>False<br>Not Given</h2></div>
+      <div class="frame r pop" style="max-height:860px"><img class="zoomable" src="assets/img/q-tfng.png" alt="True False Not Given questions"></div>
+    </div>
+  </section>
+  <section class="slide" data-theme="light">
+    <div class="grow phi-r">
+      <div class="frame r pop" style="max-height:860px"><img class="zoomable" src="assets/img/q-oneword.png" alt="One word only questions"></div>
+      <div class="stack"><p class="eyebrow r">Question type · 2 / 5</p><h2 class="t-l r">One word from the text</h2></div>
+    </div>
+  </section>
+  <section class="slide" data-theme="light">
+    <p class="eyebrow r">Question type · 3 / 5</p>
+    <h2 class="t-l r" style="margin-top:20px">Matching Information</h2>
+    <div class="grow" style="display:grid;place-items:center;margin-top:52px">
+      <div class="frame r pop" style="width:1300px"><img class="zoomable" src="assets/img/q-matchinfo.png" alt="Matching information questions 14–17" style="width:100%"></div>
+    </div>
+  </section>
+  <section class="slide" data-theme="light">
+    <div class="grow phi">
+      <div class="stack"><p class="eyebrow r">Question type · 4 / 5</p><h2 class="t-l r">Matching from the box</h2></div>
+      <div class="frame r pop" style="max-height:860px"><img class="zoomable" src="assets/img/q-matchbox.png" alt="Matching from the box questions 23–26" style="width:100%"></div>
+    </div>
+  </section>
+  <section class="slide" data-theme="light">
+    <div class="grow phi">
+      <div class="stack"><p class="eyebrow r">Question type · 5 / 5</p><h2 class="t-l r">Multiple choice</h2></div>
+      <div class="frame r pop" style="max-height:860px"><img class="zoomable" src="assets/img/q-mc.png" alt="Multiple choice questions 27–30"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 26 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi" style="grid-template-columns:1fr 1.618fr">
+      <div class="stack">
+        <h2 class="t-l r">Best<br>Practices</h2>
+        <p class="t-s r accent" style="font-weight:700">for reading section</p>
+      </div>
+      <div class="practices">
+        <div class="practice r"><span class="n">01</span><p>Read and <b>understand</b> every instruction written</p></div>
+        <div class="practice r"><span class="n">02</span><p><b>Conclude</b> each paragraph. Take as much time as you need to do it accurately while you’re practicing.</p></div>
+        <div class="practice r"><span class="n">03</span><p>When reading, <b>play a mental movie</b> resembling the situation. This action will help you visualize the text.</p></div>
+        <div class="practice r"><span class="n">04</span><p>After you conclude the passage, answer the questions according to the text instead of your <b>assumptions</b>.</p></div>
+        <div class="practice r"><span class="n">05</span><p>Once you’re done, <b>repeat</b> the practice until you can do it quickly and accurately.</p></div>
+        <div class="practice r"><span class="n">06</span><p><b>ONLY</b> practice using IELTS questions provided by Cambridge, IDP, or British Council. Practice until you get your desired score <b>3 times in a row</b>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 27 · WRITING ===================== -->
+  <section class="slide green divider" data-theme="green">
+    <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".5" aria-hidden="true"><circle class="r pop" cx="100" cy="100" r="98"/><circle class="r pop" cx="100" cy="100" r="78"/><circle class="r pop" cx="100" cy="100" r="58"/><circle class="r pop" cx="100" cy="100" r="38"/></svg>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;position:relative">
+      <p class="num r">03</p>
+      <h2 class="word r" style="margin-top:32px">Writing</h2>
+      <p class="t-m light r" style="margin-top:32px">section</p>
+    </div>
+  </section>
+
+  <!-- ===================== 28 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Writing overview</p>
+    <div class="grow" style="display:grid;grid-template-columns:1.618fr 1fr;gap:84px;margin-top:52px;align-items:start">
+      <div class="stack-l">
+        <div class="stack-s r">
+          <p class="t-m">Each task is assessed by certificated IELTS examiners on four criteria:</p>
+          <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:28px">
+            <span class="chip">Task Achievement / Response</span><span class="chip">Coherence and Cohesion</span><span class="chip">Lexical Resource</span><span class="chip">Grammatical Range and Accuracy</span>
+          </div>
+        </div>
+        <p class="t-s muted r">The public version of the assessment criteria can be found at <b style="color:var(--ink)">www.ielts.org/criteria</b>.</p>
+      </div>
+      <div class="card r" style="padding:52px">
+        <p class="t-s w8">Task 2 contributes <span class="accent">twice</span> as much as Task 1.</p>
+        <div style="margin-top:40px;display:grid;gap:18px">
+          <div><p class="t-xs muted" style="margin-bottom:8px">Task 1</p><div class="r grow-x" style="height:44px;width:33.3%;border-radius:12px;background:var(--g-tint)"></div></div>
+          <div><p class="t-xs muted" style="margin-bottom:8px">Task 2</p><div class="r grow-x" style="height:44px;width:66.6%;border-radius:12px;background:var(--g)"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 29–30 ===================== -->
+  <section class="slide" data-theme="light" data-brand="off">
+    <p class="eyebrow r">Writing Task 1 · band descriptors (public version)</p>
+    <div class="grow" style="display:grid;place-items:center;margin-top:32px">
+      <div class="frame r pop" style="height:100%;padding:20px"><img class="zoomable" src="assets/img/band-task1.png" alt="Writing Task 1 band descriptors" style="height:100%"></div>
+    </div>
+  </section>
+  <section class="slide" data-theme="light" data-brand="off">
+    <p class="eyebrow r">Writing Task 2 · band descriptors (public version)</p>
+    <div class="grow" style="display:grid;place-items:center;margin-top:32px">
+      <div class="frame r pop" style="height:100%;padding:20px"><img class="zoomable" src="assets/img/band-task2.png" alt="Writing Task 2 band descriptors" style="height:100%"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 31–37 · Task 1 types ===================== -->
+  <section class="slide white" data-theme="light" data-t1="1" data-t1name="Line graphs"></section>
+  <section class="slide white" data-theme="light" data-t1="2" data-t1name="Bar charts"></section>
+  <section class="slide white" data-theme="light" data-t1="3" data-t1name="Pie charts"></section>
+  <section class="slide white" data-theme="light" data-t1="4" data-t1name="Multiple charts"></section>
+  <section class="slide white" data-theme="light" data-t1="5" data-t1name="Tables"></section>
+  <section class="slide white" data-theme="light" data-t1="6" data-t1name="Maps &amp; plans"></section>
+  <section class="slide white" data-theme="light" data-t1="7" data-t1name="Diagrams"></section>
+
+  <!-- ===================== 38 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Task 1 · a must-have set of skills</p>
+    <h2 class="t-l r" style="margin-top:20px">Get higher band</h2>
+    <div class="grow skillmap" style="align-content:center">
+      <div class="skill r"><span class="v">Menyimpulkan</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Task achievement</span></div>
+      <div class="skill r"><span class="v">Mengorganisir</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Coherence cohesion</span></div>
+      <div class="skill r"><span class="v">Mendetailkan</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Task achievement</span></div>
+      <div class="skill r"><span class="v">Membahasa-inggriskan</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Lexical and grammar</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 39–41 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Task 1 · skill 1</p>
+    <h2 class="t-l r" style="margin-top:20px">Making overall statement</h2>
+    <ol class="grow nlist" style="align-content:center">
+      <li class="r"><span><b>Trend:</b> increase, decrease, steady, fluctuate, range</span></li>
+      <li class="r"><span><b>Number of stages</b> + including</span></li>
+      <li class="r"><span><b>Facilities:</b> add, reduce, relocate, repurpose</span></li>
+      <li class="r"><span><b>Majority</b> → minority</span></li>
+    </ol>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Task 1 · skill 2</p>
+    <h2 class="t-l r" style="margin-top:20px">Making chunks</h2>
+    <ol class="grow nlist" style="align-content:center">
+      <li class="r"><span><b>Gambar 1 – gambar 2</b> (biasanya bisa dipakai untuk yang non-gambar juga, seperti pie chart dan bar chart, dll.)</span></li>
+      <li class="r"><span><b>Bagi sama rata → stages</b> (misal ada 8 stages, paragraf 2 bahas stage 1–4, paragraf 3 bahas stage 5–8)</span></li>
+      <li class="r"><span><b>Bagi berdasarkan karakteristik trend yang sama.</b> Misal yang naik sama naik, turun sama turun, tetap sama tetap, fluktuatif sama fluktuatif.</span></li>
+      <li class="r"><span>Jika jumlah variabel cuma sedikit, bisa <b>kelompokkan berdasarkan variabel</b></span></li>
+    </ol>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Task 1 · skill 3</p>
+    <h2 class="t-l r" style="margin-top:20px">Explaining things</h2>
+    <ol class="grow nlist" style="align-content:center">
+      <li class="r"><span>Jangan lupa <b>datapoints-nya mayoritas.</b> Misal ada 8 datapoints, maka minimal sebutin 4, bagus kalau 5. <b>PILIH YANG SIGNIFIKAN</b> aja.</span></li>
+      <li class="r"><span>Kalau maps, pakai <b>mata angin</b></span></li>
+      <li class="r"><span>Kalau gak ada mata angin, pakai <b>satu elemen patokan</b>, misal entrance.</span></li>
+      <li class="r"><span><b>Gak boleh ngarang</b> — harus yang ada di gambar/data aja.</span></li>
+    </ol>
+  </section>
+
+  <!-- ===================== 42 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Your checklist</p>
+    <div class="grow checklist" style="align-content:center;margin-top:32px">
+      <div class="h r"></div><div class="h r">Task 1</div>
+      <div class="phase r">Pre-writing</div>
+      <div class="r"><label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Overall + chunks</span></label></div>
+      <div class="phase r">While-writing</div>
+      <div class="r">
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P1: paraphrase + overall (make a good introduction paragraph)</span></label>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P2: chunk 1</span></label>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P3: chunk 2</span></label>
+        <p class="dots">⋮</p>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Pn: Conclusion</span></label>
+      </div>
+      <div class="phase r">Post-writing</div>
+      <div class="r"><label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Dot-to-dot checking</span></label></div>
+    </div>
+  </section>
+
+  <!-- ===================== 43 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Academic Writing · Task 1 example</p>
+    <div class="grow half middle" style="grid-template-columns:1fr 1.15fr">
+      <div class="stack">
+        <p class="t-s muted r">You should spend about 20 minutes on this task.</p>
+        <p class="t-m r" style="font-weight:700">The graph below shows the different modes of transport used to travel to and from work in one European city in 1950, 1970 and 1990.</p>
+      </div>
+      <div class="r pop"><svg class="chart" data-chart='{}'></svg></div>
+    </div>
+  </section>
+
+  <!-- ===================== 44–49 · steps ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 1 / 6</p>
+    <h2 class="t-l r" style="margin-top:20px">Make a good introduction</h2>
+    <div class="grow half middle" style="grid-template-columns:1fr 1.15fr">
+      <div class="stack-l">
+        <div class="stack-s r"><p class="label-k">Original</p><p class="quote muted">The graph below shows the different modes of transport used to travel to and from work in one European city in 1950, 1970 and 1990.</p></div>
+        <div class="stack-s r"><p class="label-k">Paraphrase</p><p class="quote">The graph <b>illustrates</b> the <b>percentage of travellers</b> in a European city who used <b>bus, car, bike and foot</b> to <b>commute</b> to and from work in the years 1950, 1970 and 1990.</p></div>
+      </div>
+      <div class="r pop"><svg class="chart" data-chart='{}'></svg></div>
+    </div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 2 / 6</p>
+    <h2 class="t-l r" style="margin-top:20px">Make an overall statement</h2>
+    <div class="grow half middle" style="grid-template-columns:1fr 1.15fr">
+      <div class="stack-s r"><p class="label-k">Overall statement</p><p class="quote">Overall, most people preferred traveling by car, as shown by a significant increase compared to other options. On the other hand, fewer chose to bike or walk. Meanwhile, bus usage varied, distinguishing it from the relatively consistent preferences observed for other modes of transit.</p></div>
+      <div class="r pop"><svg class="chart" data-chart='{"arrows":["car","bike","foot","bus"]}'></svg></div>
+    </div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 3 / 6</p>
+    <h2 class="t-l r" style="margin-top:20px">Positive trend paragraph</h2>
+    <div class="grow half middle" style="grid-template-columns:1fr 1.15fr">
+      <div class="stack-s r"><p class="label-k">Example</p><p class="quote">The amount of people using cars <b>grew considerably</b>, rising from just over 5% in 1950 to 25% in 1970, and then climbing to almost 40% by 1990.</p></div>
+      <div class="r pop"><svg class="chart" data-chart='{"focus":["car"],"arrows":["car"]}'></svg></div>
+    </div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 4 / 6</p>
+    <h2 class="t-l r" style="margin-top:20px">Contrasting trend paragraph</h2>
+    <div class="grow half middle" style="grid-template-columns:1fr 1.15fr">
+      <div class="stack-s r"><p class="label-k">Example</p><p class="quote">However, the amount of people using bikes <b>decreased</b>. Over 25% of commuters cycled in 1950, but this had fallen to less than 10% by 1990. Similarly, the amount of people who walked to work <b>fell</b> from more than a third in 1950 to about 10% in 1990.</p></div>
+      <div class="r pop"><svg class="chart" data-chart='{"focus":["bike","foot"],"arrows":["bike","foot"]}'></svg></div>
+    </div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 5 / 6</p>
+    <h2 class="t-l r" style="margin-top:20px">Anomaly trend paragraph</h2>
+    <div class="grow half middle" style="grid-template-columns:1fr 1.15fr">
+      <div class="stack-s r"><p class="label-k">Example</p><p class="quote">The amount of people using buses <b>initially rose</b> in 1970 to about 30%, but <b>had dropped</b> to about 17% by 1990.</p></div>
+      <div class="r pop"><svg class="chart" data-chart='{"focus":["bus"],"arrows":["bus"]}'></svg></div>
+    </div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 6 / 6</p>
+    <h2 class="t-l r" style="margin-top:20px">Conclusion</h2>
+    <div class="grow half middle" style="grid-template-columns:1fr 1.15fr">
+      <div class="stack-s r"><p class="label-k">Example</p><p class="quote" style="font-size:var(--f-s2)">To summarize, the majority of individuals favored using cars for travel, evidenced by a notable rise in comparison to alternative means. Conversely, fewer individuals opted for biking or walking. Meanwhile, bus utilization displayed variability, setting it apart from the relatively steady preferences noted for other transportation modes.</p></div>
+      <div class="r pop"><svg class="chart" data-chart='{"arrows":["car","bike","foot","bus"]}'></svg></div>
+    </div>
+  </section>
+
+  <!-- ===================== 50 ===================== -->
+  <section class="slide dark" data-theme="dark">
+    <div class="grow tc" style="display:flex;flex-direction:column;justify-content:center;align-items:center">
+      <h2 class="t-xl outline r pop" style="-webkit-text-stroke-color:var(--g-bright)">Let’s Practice!</h2>
+      <p class="t-m light r" style="margin-top:52px;color:var(--g-bright)">Create your own introduction and overall statement</p>
+    </div>
+  </section>
+
+  <!-- ===================== 51 ===================== -->
+  <section class="slide" data-theme="light">
+    <div class="grow phi">
+      <div class="stack">
+        <p class="eyebrow r">Practice · Task 1</p>
+        <p class="t-s r">The graph below gives information about the percentage of population in four Asian countries living in cities from 1970 to 2020 with predictions for 2030 and 2040.</p>
+        <p class="t-s muted r">Summarize the information by selecting and reporting the main features and make comparisons where relevant. Write at least 150 words.</p>
+      </div>
+      <div class="frame r pop"><img class="zoomable" src="assets/img/practice-task1.png" alt="Percentage of the population living in cities chart" style="width:100%"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 52–56 · Task 2 types ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Writing Task 2 · 1 / 5</p>
+    <h2 class="t-l r accent" style="margin-top:20px">Advantages vs disadvantages</h2>
+    <div class="grow" style="display:flex;align-items:center"><p class="prompt r">International tourism has brought enormous benefit to many places. At the same time, there is concern about its impact on local inhabitants and the environment. Do the disadvantages of international tourism outweigh the advantages?</p></div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Writing Task 2 · 2 / 5</p>
+    <h2 class="t-l r accent" style="margin-top:20px">Opinion</h2>
+    <div class="grow" style="display:flex;align-items:center"><p class="prompt r">In Britain, when someone gets old they often go to live in a home with other old people where there are nurses to look after them. Sometimes the government has to pay for this care. Who do you think should pay for this care, the government or the family?</p></div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Writing Task 2 · 3 / 5</p>
+    <h2 class="t-l r accent" style="margin-top:20px">Discuss both views</h2>
+    <div class="grow" style="display:flex;align-items:center"><p class="prompt r">Technology is being used more and more in education. Some people say that this is a positive trend, while others argue that it is leading to negative consequences.<br><br>Discuss both sides of this argument and then give your own opinion.</p></div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Writing Task 2 · 4 / 5</p>
+    <h2 class="t-l r accent" style="margin-top:20px">Problem – solution</h2>
+    <div class="grow" style="display:flex;align-items:center"><p class="prompt r">Students are becoming more and more reliant on technology.<br><br>What are some of the problems associated with reliance on computers, and what are some of the possible solutions?</p></div>
+  </section>
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Writing Task 2 · 5 / 5</p>
+    <h2 class="t-l r accent" style="margin-top:20px">Two-part question</h2>
+    <div class="grow" style="display:flex;align-items:center"><p class="prompt r">As most people spend a major part of their adult life at work, job satisfaction is an important element of individual wellbeing.<br><br>What factor contributes to job satisfaction? How realistic is the expectation of job satisfaction for all workers?</p></div>
+  </section>
+
+  <!-- ===================== 57 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Task 2 · a must-have set of skills</p>
+    <h2 class="t-l r" style="margin-top:20px">Get higher band</h2>
+    <div class="grow skillmap" style="align-content:center">
+      <div class="skill r"><span class="v">Mengkuantifikasi &amp; menjawab</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Task response</span></div>
+      <div class="skill r"><span class="v">Mengorganisir</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Coherence cohesion</span></div>
+      <div class="skill r"><span class="v">Menjelaskan</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Task response</span></div>
+      <div class="skill r"><span class="v">Membahasa-inggriskan</span><span class="arrow"><svg><use href="#i-arrow"/></svg></span><span class="c">Lexical and grammar</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 58 ===================== -->
+  <section class="slide" data-theme="light">
+    <p class="eyebrow r">Task 2 · workflow</p>
+    <h2 class="t-l r" style="margin-top:20px">Six steps to a strong essay</h2>
+    <div class="grow steps6" style="align-content:center">
+      <div class="card step6 r"><p class="n">1</p><p><b>Identifikasi</b> apa yang ditanya</p></div>
+      <div class="card step6 r"><p class="n">2</p><p>Buat <b>kerangka</b> jawaban</p></div>
+      <div class="card step6 r"><p class="n">3</p><p><b>Parafrase</b> pertanyaan sambil menulis jawaban sesuai kerangka</p></div>
+      <div class="card step6 r"><p class="n">4</p><p><b>Elaborasi</b> jawaban sesuai formula <b>P-E-E-L</b> atau <b>O-P-E-P-E</b>. Buat satu paragraf satu gagasan.</p></div>
+      <div class="card step6 r"><p class="n">5</p><p>Buat paragraf khusus <b>kesimpulan</b></p></div>
+      <div class="card step6 r"><p class="n">6</p><p>Koreksi <b>dot-to-dot</b> pemilihan kata dan grammar</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 59 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Two paragraph formulas</p>
+    <div class="grow half" style="align-content:center">
+      <div class="formula r from-left">
+        <h3>P<span>·</span>E<span>·</span>E<span>·</span>L</h3>
+        <ul class="fl"><li><i>P</i>Point</li><li><i>E</i>Explain (why / how)</li><li><i>E</i>Examples / details</li><li><i>L</i>Linkback</li></ul>
+      </div>
+      <div class="formula r from-right">
+        <h3>O<span>·</span>P<span>·</span>E<span>·</span>P<span>·</span>E</h3>
+        <ul class="fl"><li><i>O</i>One same idea</li><li><i>P</i>Point 1</li><li><i>E</i>Explain / examples / details</li><li><i>P</i>Point 2</li><li><i>E</i>Explain / examples / details</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 60 ===================== -->
+  <section class="slide" data-theme="light">
+    <div class="grow phi">
+      <div class="stack"><p class="eyebrow r">Worked example</p><h2 class="t-l r">Writing Task 2</h2><p class="t-s muted r">Let’s take it apart, step by step.</p></div>
+      <div class="frame r pop"><img class="zoomable" src="assets/img/practice-task2.jpg" alt="Writing Task 2: history of the house or building people live in" style="width:100%"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 61 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 1 · identifikasi</p>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+      <h2 class="t-l r light">yang <b class="w8">diminta</b> soal:</h2>
+      <ul class="bul r" style="margin-top:52px;max-width:1300px">
+        <li>Sebutkan <b>minimal 2</b> alasan kenapa orang-orang mau cari tahu perkara tempat mereka tinggal</li>
+        <li>Sebutkan <b>minimal 1</b> cara mereka bisa cari informasi terkait hal tersebut</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== 62 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 2 · kerangka</p>
+    <h2 class="t-l r" style="margin-top:20px">Kerangka jawaban</h2>
+    <div class="grow" style="display:grid;grid-template-columns:1.618fr 1fr;gap:84px;align-items:center">
+      <ul class="bul r">
+        <li>Kenapa orang mau tahu tentang masa lalu bangunan tempat mereka tinggal:
+          <ul><li>mereka mau tahu budaya masa lalu lewat arsitektur rumah atau gedung</li><li>mereka butuh data untuk menghitung waktu yang tepat untuk renovasi bangunan tersebut</li></ul>
+        </li>
+        <li>Gimana caranya:
+          <ul><li>nanya sama tetua adat di sekitar mereka</li></ul>
+        </li>
+      </ul>
+      <div class="note r pop">
+        <p class="eyebrow" style="color:var(--g-bright);margin-bottom:24px">Note</p>
+        <p class="t-s2" style="margin-bottom:20px">Dalam mencari ide jawaban, penuhi kriteria berikut:</p>
+        <ul class="bul"><li><b>Simple</b></li><li><b>Specific</b></li><li><b>Reasonable</b> / explainable</li><li>There are plenty of <b>examples / details</b></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 63 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 3 · parafrase + jawaban</p>
+    <div class="grow" style="display:flex;align-items:center">
+      <p class="t-m r reg" style="line-height:1.4;color:var(--ink-2)">Many citizens worldwide are interested in finding out more about the background story of their own residences because <b style="color:var(--ink)">they want to know more about their ancestors’ way of life</b> and because <b style="color:var(--ink)">they need to calculate the timing and budget for renovating the building</b>. They can gather sufficient information by <b style="color:var(--g)">asking some local elders</b> around them.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 64 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Step 4 · elaborasi</p>
+    <h2 class="t-l r" style="margin-top:20px">P-E-E-L in action</h2>
+    <div class="grow peel" style="align-content:center;margin-top:32px">
+      <p class="r"><span class="p1">More and more people are looking for their buildings’ history due to their eagerness to dive into their ancestors’ culture and way of life.</span> <span class="p2">By doing this, they could preserve their legacy, such as philosophy or logic.</span> <span class="p3">For example, some people in East Lampung who live in a staggered house on four poles would understand why the house was built in such a way. It was to prevent them from earthquakes.</span> <span class="p4">Therefore, they would preserve the house as it is the most suitable for their environment until now.</span></p>
+      <div class="peel-legend">
+        <div class="r from-right"><i style="background:#e07b00"></i>Point</div>
+        <div class="r from-right"><i style="background:#0a6cff"></i>Reasoning</div>
+        <div class="r from-right"><i style="background:var(--ink)"></i>Example / details</div>
+        <div class="r from-right"><i style="background:#e5243b"></i>Linkback</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 65 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Your checklist</p>
+    <div class="grow checklist two" style="align-content:center;margin-top:32px">
+      <div class="h r"></div><div class="h r">Task 1</div><div class="h r">Task 2</div>
+      <div class="phase r">Pre-writing</div>
+      <div class="r"><label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Overall + chunks</span></label></div>
+      <div class="r"><label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Identify + answer</span></label></div>
+      <div class="phase r">While-writing</div>
+      <div class="r">
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P1: paraphrase + overall</span></label>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P2: chunk 1</span></label>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P3: chunk 2</span></label>
+        <p class="dots">⋮</p>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Pn: Conclusion</span></label>
+      </div>
+      <div class="r">
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P1: paraphrase + answer</span></label>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P2: idea 1</span></label>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">P3: idea 2</span></label>
+        <p class="dots">⋮</p>
+        <label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Pn: Conclusion</span></label>
+      </div>
+      <div class="phase r">Post-writing</div>
+      <div class="r"><label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Dot-to-dot checking</span></label></div>
+      <div class="r"><label class="check"><span class="box"><svg><use href="#i-check"/></svg></span><span class="t">Dot-to-dot checking</span></label></div>
+    </div>
+  </section>
+
+  <!-- ===================== 66 · SPEAKING ===================== -->
+  <section class="slide green divider" data-theme="green">
+    <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="#fff" stroke-width=".5" aria-hidden="true"><circle class="r pop" cx="100" cy="100" r="98"/><circle class="r pop" cx="100" cy="100" r="78"/><circle class="r pop" cx="100" cy="100" r="58"/><circle class="r pop" cx="100" cy="100" r="38"/></svg>
+    <div class="grow" style="display:flex;flex-direction:column;justify-content:center;position:relative">
+      <p class="num r">04</p>
+      <h2 class="word r" style="margin-top:32px">Speaking</h2>
+      <p class="t-m light r" style="margin-top:32px">section</p>
+    </div>
+  </section>
+
+  <!-- ===================== 67 ===================== -->
+  <section class="slide green" data-theme="green">
+    <p class="eyebrow r">Speaking parts</p>
+    <h2 class="t-l r" style="margin-top:20px">Three parts, one conversation</h2>
+    <div class="grow parts" style="align-content:center">
+      <div class="part r"><p class="k">Part 1</p><p class="d">Short conversation about <b>you</b></p><p class="time">5–6<small>minutes</small></p></div>
+      <div class="part r"><p class="k">Part 2</p><p class="d"><b>Your</b> life story about a particular thing</p><p class="time">2<small>minutes</small></p></div>
+      <div class="part r"><p class="k">Part 3</p><p class="d">Abstract and complex ideas</p><p class="time">5–6<small>minutes</small></p></div>
+    </div>
+  </section>
+
+  <!-- ===================== 68 ===================== -->
+  <section class="slide" data-theme="light">
+    <p class="eyebrow r">Assessment</p>
+    <h2 class="t-l r" style="margin-top:20px">Apa saja kriteria penilaiannya?</h2>
+    <div class="grow criteria" style="align-content:center">
+      <div class="card crit r"><img src="assets/img/c-fluency.jpg" alt=""><div><h4>Fluency &amp; Coherence</h4><p>Bisa bicara tanpa terlihat upaya berlebih, lancar, dan dapat mengembangkan topik</p></div></div>
+      <div class="card crit r"><img src="assets/img/c-lexical.jpg" alt=""><div><h4>Lexical Resource</h4><p>Mampu menggunakan kosakata yang lebih kompleks secara akurat</p></div></div>
+      <div class="card crit r"><img src="assets/img/c-grammar.jpg" alt=""><div><h4>Grammar</h4><p>Mampu menggunakan berbagai pola kalimat dan menjawab sesuai tata bahasa yang dikehendaki</p></div></div>
+      <div class="card crit r"><img src="assets/img/c-pron.jpg" alt=""><div><h4>Pronunciation</h4><p>Mampu melafalkan sesuai dengan ketentuan fonetik Bahasa Inggris dan mudah disimak</p></div></div>
+    </div>
+  </section>
+
+  <!-- ===================== 69 ===================== -->
+  <section class="slide" data-theme="light" data-brand="off">
+    <p class="eyebrow r">Speaking · band descriptors (public version)</p>
+    <div class="grow" style="display:grid;place-items:center;margin-top:32px">
+      <div class="frame r pop" style="height:100%;padding:20px"><img class="zoomable" src="assets/img/band-speaking.png" alt="Speaking band descriptors" style="height:100%"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 70–72 · videos ===================== -->
+  <section class="slide dark" data-theme="dark" data-brand="off">
+    <p class="eyebrow r">Speaking test · sample 1 / 3</p>
+    <div class="grow" style="display:grid;place-items:center;margin-top:32px">
+      <div class="video r pop" style="height:100%;aspect-ratio:16/9"><video src="assets/video/speaking-1.mp4" poster="assets/img/v1.jpg" controls preload="none" playsinline></video></div>
+    </div>
+  </section>
+  <section class="slide dark" data-theme="dark" data-brand="off">
+    <p class="eyebrow r">Speaking test · sample 2 / 3</p>
+    <div class="grow" style="display:grid;place-items:center;margin-top:32px">
+      <div class="video r pop" style="height:100%;aspect-ratio:16/9"><video src="assets/video/speaking-2.mp4" poster="assets/img/v2.jpg" controls preload="none" playsinline></video></div>
+    </div>
+  </section>
+  <section class="slide dark" data-theme="dark" data-brand="off">
+    <p class="eyebrow r">Speaking test · sample 3 / 3</p>
+    <div class="grow" style="display:grid;place-items:center;margin-top:32px">
+      <div class="video r pop" style="height:100%;aspect-ratio:16/9"><video src="assets/video/speaking-3.mp4" poster="assets/img/v3.jpg" controls preload="none" playsinline></video></div>
+    </div>
+  </section>
+
+  <!-- ===================== 73 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi" style="align-items:start;padding-top:20px">
+      <div class="stack">
+        <p class="eyebrow r">Speaking</p>
+        <h2 class="t-xl r accent">Part 1</h2>
+        <p class="t-s muted r">The examiner asks the candidate about him/herself, his/her home, work or studies and other familiar topics.</p>
+      </div>
+      <div class="card r" style="padding:52px 64px">
+        <p class="eyebrow" style="margin-bottom:12px">Example</p>
+        <p class="t-m w8" style="margin-bottom:32px">Music</p>
+        <ul class="bul">
+          <li>What types of music do you like to listen to? <span class="muted">[Why?]</span></li>
+          <li>At what times of day do you like to listen to music? <span class="muted">[Why?]</span></li>
+          <li>Did you learn to play a musical instrument when you were a child? <span class="muted">[Why? / Why not?]</span></li>
+          <li>Do you think all children should learn to play a musical instrument? <span class="muted">[Why? / Why not?]</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 74 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi">
+      <div class="stack">
+        <p class="eyebrow r">Speaking</p>
+        <h2 class="t-xl r accent">Part 2</h2>
+        <p class="t-s muted r">The cue card. One minute to prepare, then talk.</p>
+      </div>
+      <div class="card cue r pop">
+        <p class="t-m w8" style="margin-bottom:32px">Describe the neighbourhood you lived in when you were a child.</p>
+        <p style="font-weight:700">You should say:</p>
+        <p class="say">where in your town/city the neighbourhood was<br>what kind of people lived there<br>what it was like to live in this neighbourhood</p>
+        <p style="margin-top:28px;font-weight:700">and explain whether you would like to live in this neighbourhood in the future.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 75 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi">
+      <div class="stack">
+        <p class="eyebrow r">Speaking</p>
+        <h2 class="t-xl r accent">Part 3</h2>
+        <p class="t-s muted r">Discussion topics — deeper, more abstract follow-ups.</p>
+      </div>
+      <div class="stack">
+        <div class="card r" style="padding:36px 52px">
+          <p class="t-s w8" style="margin-bottom:16px">Neighbours</p>
+          <ul class="bul sm"><li>What sort of things can neighbours do to help each other?</li><li>How well do people generally know their neighbours in your country?</li><li>How important do you think it is to have good neighbours?</li></ul>
+        </div>
+        <div class="card r" style="padding:36px 52px">
+          <p class="t-s w8" style="margin-bottom:16px">Facilities in cities</p>
+          <ul class="bul sm"><li>Which facilities are most important to people living in cities?</li><li>How does shopping in small local shops differ from shopping in large city centre shops?</li><li>Do you think that children should always go to the school nearest to where they live?</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 76 ===================== -->
+  <section class="slide white" data-theme="light">
+    <p class="eyebrow r">Speaking</p>
+    <h2 class="t-l r light" style="margin-top:20px">Strategies to answer <b class="w8 accent">correctly</b></h2>
+    <div class="grow half" style="align-content:center">
+      <div class="card r from-left" style="padding:64px">
+        <p class="t-m w8 accent" style="margin-bottom:40px">Part 1 &amp; 3</p>
+        <ul class="bul"><li><b>Paraphrase</b> while answering</li><li><b>Explain</b></li><li><b>Examples</b> / details</li></ul>
+      </div>
+      <div class="card r from-right" style="padding:64px">
+        <p class="t-m w8 accent" style="margin-bottom:40px">Part 2</p>
+        <ul class="bul"><li>Provide a <b>detailed</b> context</li><li>The “<b>meat</b>”</li><li><b>Key</b> takeaways</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 77 ===================== -->
+  <section class="slide white" data-theme="light">
+    <div class="grow phi-r" style="grid-template-columns:1fr 1.618fr">
+      <div class="r pop" style="background:#fff;padding:24px;border-radius:32px;box-shadow:0 32px 80px -32px rgba(0,0,0,.25)"><img src="assets/img/qr-bank.svg" alt="QR code to Bank Materi Just Speak" style="width:100%;image-rendering:pixelated"></div>
+      <div class="stack">
+        <h2 class="t-l r">Scan for more<br><span class="accent">IELTS resources</span></h2>
+        <div class="r grow-x" style="height:4px;background:var(--ink);border-radius:2px;width:100%"></div>
+        <p class="t-s r w8 muted">Bank Materi Just Speak</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 78 · THANK YOU ===================== -->
+  <section class="slide green" data-theme="green" data-brand="top">
+    <svg class="sunburst" viewBox="-100 -100 200 200" aria-hidden="true" data-sunburst></svg>
+    <div class="grow tc" style="display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative">
+      <h2 class="t-xxl r pop">Thank you</h2>
+      <p class="t-m light r" style="margin-top:52px">Got any question?</p>
+    </div>
+    <div class="socials r" style="position:relative;justify-content:center;--sym-bg:#00a982;color:#fff">
+      <span><svg><use href="#i-fb"/></svg>Just Speak Indonesia</span>
+      <span><svg><use href="#i-tt"/></svg>justspeak.id</span>
+      <span><svg><use href="#i-ig"/></svg>justspeak.id</span>
+      <span><svg><use href="#i-yt"/></svg>Just Speak</span>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<button class="nav prev" id="prev" aria-label="Previous slide"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="nav next" id="next" aria-label="Next slide"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div class="lightbox" id="lightbox"><img alt=""></div>
+
+<script src="deck.js"></script>
+</body>
+</html>

@@ -547,21 +547,7 @@ table.grid th { padding-bottom: 12px; }
 .green .orb.o0, .green .orb.o2 { background: radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 66%); }
 .green .orb.o1 { background: radial-gradient(circle, rgba(0,56,43,.4), rgba(0,56,43,0) 66%); }
 
-.bubble {
-  position: absolute; border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 6%, rgba(255,255,255,0) 18%),
-    radial-gradient(circle at 70% 78%, rgba(255,255,255,.55), rgba(255,255,255,0) 40%),
-    radial-gradient(circle at 50% 50%, rgba(0,169,130,0) 55%, rgba(0,169,130,.18) 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75), inset 0 -10px 24px rgba(0,122,94,.12), 0 18px 40px -14px rgba(0,56,43,.28);
-  backdrop-filter: blur(6px) saturate(160%);
-  -webkit-backdrop-filter: blur(6px) saturate(160%);
-  animation: drift var(--t, 28s) var(--ease-in-out) infinite alternate;
-  animation-play-state: paused;
-}
-.dark .bubble, .green .bubble { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4), inset 0 -10px 24px rgba(0,0,0,.18), 0 18px 40px -14px rgba(0,0,0,.4); }
-.is-active .orb, .is-active .bubble { animation-play-state: running; }
+.is-active .orb, .is-active .deco { animation-play-state: running; }
 @keyframes drift {
   from { transform: translate(-50%, -50%); }
   to   { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))); }
@@ -656,23 +642,84 @@ table.grid th { padding-bottom: 12px; }
 .fl li i { border-radius: 999px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb, .bubble { animation: none; }
+  .orb, .deco, .typing i { animation: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .card, .glass, .frame, .stat, .prompt, .eyebrow, .pager, .bubble { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card, .glass, .frame, .stat, .prompt, .eyebrow, .pager, .deco { backdrop-filter: none; -webkit-backdrop-filter: none; }
   .card, .glass, .frame, .stat, .prompt { background: #fff; }
-}
-.dark .bubble {
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255,255,255,.7) 0 5%, rgba(255,255,255,0) 16%),
-    radial-gradient(circle at 50% 50%, rgba(47,212,167,.04) 50%, rgba(47,212,167,.28) 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(47,212,167,.45), inset 0 -12px 26px rgba(47,212,167,.16), 0 18px 40px -14px rgba(0,0,0,.5);
-}
-.green .bubble {
-  background:
-    radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 6%, rgba(255,255,255,0) 18%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.04) 50%, rgba(255,255,255,.3) 100%);
 }
 .stat { padding: 44px 34px 32px; }
 table.grid td { padding-top: 10px; padding-bottom: 10px; }
 table.grid td.t-s2 { line-height: 1.35; }
+
+/* ==========================================================
+   Speech bubbles — iMessage-style
+   Body colour lives in --bub so the tail (a mask) always matches.
+   ========================================================== */
+.chat { display: flex; flex-direction: column; gap: 14px; }
+.chat .gap { height: 14px; }
+.msg {
+  --bub: #e9e9eb;
+  position: relative;
+  max-width: 92%;
+  padding: 20px 34px 22px;
+  border-radius: 44px;
+  background: var(--bub);
+  color: var(--ink);
+  font-size: var(--f-s); line-height: 1.3; font-weight: 500; letter-spacing: -.01em;
+}
+.msg::after {
+  content: ""; position: absolute; bottom: 0; width: 30px; height: 34px;
+  background: var(--bub);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M30 0C30 16 24 28 0 34c13 0 23-2 30-8z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 34'%3E%3Cpath d='M30 0C30 16 24 28 0 34c13 0 23-2 30-8z'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
+.msg.in { align-self: flex-start; border-bottom-left-radius: 14px; }
+.msg.in::after { left: -14px; }
+.msg.out {
+  --bub: #00a982;
+  align-self: flex-end; border-bottom-right-radius: 14px;
+  background: linear-gradient(180deg, #19c49a, #00a982 70%);
+  color: #fff;
+}
+.msg.out::after { right: -14px; transform: scaleX(-1); }
+.msg.sm { font-size: var(--f-s2); padding: 16px 28px 18px; border-radius: 36px; }
+.msg.sm.in { border-bottom-left-radius: 12px; }
+.msg.sm.out { border-bottom-right-radius: 12px; }
+.msg .f { color: var(--ink-2); font-weight: 600; }
+.msg .who { display: block; font-size: 20px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 4px; }
+.msg.in + .msg.in { margin-top: -8px; } /* consecutive messages from one speaker group tighter */
+
+.typing { display: inline-flex; gap: 10px; align-items: center; padding: 26px 32px; }
+.typing i { width: 16px; height: 16px; border-radius: 50%; background: currentColor; opacity: .35; animation: typing 1.4s var(--ease-in-out) infinite; animation-play-state: paused; }
+.typing i:nth-child(2) { animation-delay: .18s; }
+.typing i:nth-child(3) { animation-delay: .36s; }
+.is-active .typing i { animation-play-state: running; }
+@keyframes typing { 0%, 60%, 100% { opacity: .3; transform: none; } 30% { opacity: .9; transform: translateY(-5px); } }
+.msg.in.typing { color: #8e8e93; }
+
+.dark .msg.in { --bub: #2c2c2e; color: #f5f5f7; }
+.green .msg.in { --bub: #fff; color: var(--g-ink); }
+
+/* decorative bubbles in the ambient layer */
+.deco {
+  position: absolute; margin: 0;
+  transform: translate(-50%, -50%);
+  max-width: none; font-size: 0;
+  box-shadow: 0 20px 44px -18px rgba(0,56,43,.35);
+  animation: drift var(--t, 28s) var(--ease-in-out) infinite alternate;
+  animation-play-state: paused;
+}
+.deco.in { --bub: rgba(233,233,235,.92); }
+.deco.typing { padding: 24px 28px; }
+.deco.typing i { width: 14px; height: 14px; }
+.deco.lines { display: grid; gap: 12px; padding: 24px 30px; }
+.deco.lines s { display: block; height: 14px; border-radius: 7px; background: currentColor; opacity: .22; text-decoration: none; }
+.deco.out.lines s { opacity: .55; }
+.deco.out { color: #fff; }
+.deco.in.lines { color: #3a3a3c; }
+.dark .deco { box-shadow: 0 20px 44px -18px rgba(0,0,0,.6); }
+.dark .deco.in { --bub: #2c2c2e; color: #a1a1a6; }
+.green .deco { box-shadow: 0 20px 44px -18px rgba(0,40,30,.45); }
+.green .deco.in { --bub: rgba(255,255,255,.92); color: var(--g); }
+.green .deco.in.lines { color: var(--g-deep); }

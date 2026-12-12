@@ -48,10 +48,10 @@
     svg.innerHTML = `<path d="${d}" stroke="#fff" stroke-width=".08" fill="none"/>`;
   });
 
-  /* ---------- ambient light: colour orbs + glass bubbles ----------
+  /* ---------- ambient light: colour orbs + speech bubbles ----------
      Deterministic per slide so the deck looks the same every time.
-     Orbs sit at the edges (never behind the reading line); bubbles are
-     small glass spheres that give the translucent cards something to refract. */
+     Orbs sit at the edges (never behind the reading line); small
+     iMessage-style bubbles fill empty corners without touching content. */
   const rnd = seed => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
   const CORNERS = [[0, -4], [80, -6], [94, 72], [4, 86], [50, 104], [102, 26]];
   slides.forEach((s, i) => {
@@ -72,7 +72,7 @@
     s.prepend(amb);
   });
 
-  /* Bubbles go only where they touch nothing: placed after fonts and
+  /* Speech bubbles go only where they touch nothing: placed after fonts and
      images have laid out, testing candidates against every text line,
      card and picture on the slide (in 1920×1080 stage units). */
   const placeBubbles = () => {
@@ -84,7 +84,13 @@
       const box = s.getBoundingClientRect();
       const k = box.width / 1920;
       const solids = [];
-      s.querySelectorAll('h1,h2,h3,h4,p,li,td,th,img,video,svg,.card,.frame,.stat,.prompt,.vs-col,.part,.note,.rung,.chip,.stair,.socials').forEach(e => {
+      // anything that carries its own text counts too (spans, labels, numbers)
+      s.querySelectorAll('*').forEach(e => {
+        if (e.closest('.ambient') || ![...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+        const r = e.getBoundingClientRect();
+        if (r.width && r.height) solids.push([(r.left - box.left) / k, (r.top - box.top) / k, (r.right - box.left) / k, (r.bottom - box.top) / k]);
+      });
+      s.querySelectorAll('h1,h2,h3,h4,p,li,td,th,table,img,video,svg,.msg,.chat,.card,.score,.scores,.skill,.practice,.check,.answer,.ladder,.stats,.frame,.stat,.prompt,.vs-col,.part,.note,.rung,.chip,.stair,.socials').forEach(e => {
         if (e.closest('.ambient')) return;
         const r = e.getBoundingClientRect();
         if (!r.width || !r.height) return;
@@ -92,19 +98,28 @@
       });
       solids.push([0, 930, 420, 1080], [1560, 940, 1920, 1080]); // logo + pager corners
       const placed = [];
-      const want = 2 + Math.floor(R() * 2);
-      for (let tries = 0; tries < 60 && placed.length < want; tries++) {
-        const size = 40 + Math.round(R() * 120);
+      const green = s.classList.contains('green');
+      const want = 1 + Math.floor(R() * 2);
+      for (let tries = 0; tries < 80 && placed.length < want; tries++) {
+        // a decorative speech bubble: "typing…" or two placeholder lines
+        const typing = R() < .45;
+        const side = green ? 'in' : (R() < .5 ? 'in' : 'out');
+        const w = typing ? 120 : 210 + Math.round(R() * 110);
+        const h = typing ? 64 : 90;
         const cx = 40 + R() * 1840, cy = 40 + R() * 1000;
-        const pad = 28 + 30; // keep clear of content, plus drift room
-        const hit = solids.some(([a, b, c, d]) =>
-          cx + size / 2 + pad > a && cx - size / 2 - pad < c && cy + size / 2 + pad > b && cy - size / 2 - pad < d);
-        const crowd = placed.some(([x, y, z]) => Math.hypot(x - cx, y - cy) < (z + size) / 2 + 120);
+        const pad = 56; // clear of content, plus drift room
+        const hit = cx - w / 2 < 24 || cx + w / 2 > 1896 || cy - h / 2 < 24 || cy + h / 2 > 1056 ||
+          solids.some(([a, b, c, d]) => cx + w / 2 + pad > a && cx - w / 2 - pad < c && cy + h / 2 + pad > b && cy - h / 2 - pad < d);
+        const crowd = placed.some(p => Math.abs(p.cx - cx) < (p.w + w) / 2 + 80 && Math.abs(p.cy - cy) < (p.h + h) / 2 + 80);
         if (hit || crowd) continue;
-        placed.push([cx, cy, size]);
+        placed.push({ cx, cy, w, h, typing, side, l2: 45 + Math.round(R() * 35) });
       }
-      amb.insertAdjacentHTML('beforeend', placed.map(([x, y, z]) =>
-        `<b class="bubble" style="left:${(x / 19.2).toFixed(2)}%;top:${(y / 10.8).toFixed(2)}%;width:${z}px;height:${z}px;--dx:${Math.round(R() * 40 - 20)}px;--dy:${Math.round(R() * 50 - 25)}px;--t:${22 + Math.round(R() * 14)}s"></b>`).join(''));
+      amb.insertAdjacentHTML('beforeend', placed.map(p => {
+        const style = `left:${(p.cx / 19.2).toFixed(2)}%;top:${(p.cy / 10.8).toFixed(2)}%;${p.typing ? '' : `width:${p.w}px;`}--dx:${Math.round(R() * 40 - 20)}px;--dy:${Math.round(R() * 40 - 20)}px;--t:${24 + Math.round(R() * 14)}s`;
+        return p.typing
+          ? `<span class="msg deco ${p.side} typing" style="${style}"><i></i><i></i><i></i></span>`
+          : `<span class="msg deco ${p.side} lines" style="${style}"><s></s><s style="width:${p.l2}%"></s></span>`;
+      }).join(''));
     });
   };
   Promise.all([

@@ -25,7 +25,7 @@ Open `index.html` in Chrome, Edge or Safari. Montserrat loads from Google Fonts,
 
 - Brand colour `#00a982`, typeface Montserrat.
 - Type scale on the golden ratio: 26 · 42 · 68 · 110 · 178 · 288 px (32 px half-step for dense content), on a 1920×1080 stage that scales to fit.
-- Materials follow Apple's glass language: soft brand-colour light behind every slide, liquid-glass cards and frames with a specular rim, glass bubbles placed to avoid content, pill labels. `prefers-reduced-transparency` falls back to solid surfaces.
+- Materials follow Apple's glass language: soft brand-colour light behind every slide, liquid-glass cards and frames with a specular rim, iMessage-style speech bubbles (decorative ones placed to avoid content; the Speaking Part 1 and 3 questions shown as an examiner chat), pill labels. `prefers-reduced-transparency` falls back to solid surfaces.
 - Motion follows Emil Kowalski's animation rules: transform/opacity only, strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)`, 70 ms stagger, interruptible transitions, `prefers-reduced-motion` respected.
 
 ## Files

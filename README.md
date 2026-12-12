@@ -24,7 +24,7 @@ Open `index.html` in Chrome, Edge or Safari. Montserrat loads from Google Fonts,
 ## Design
 
 - Brand colour `#00a982`, typeface Montserrat.
-- Type and spacing scale on the golden ratio: 20 · 32 · 52 · 84 · 136 · 220 px (26 px half-step for dense tables), on a 1920×1080 stage that scales to fit.
+- Type scale on the golden ratio: 26 · 42 · 68 · 110 · 178 · 288 px (32 px half-step for dense content), on a 1920×1080 stage that scales to fit.
 - Motion follows Emil Kowalski's animation rules: transform/opacity only, strong ease-out `cubic-bezier(0.23, 1, 0.32, 1)`, 70 ms stagger, interruptible transitions, `prefers-reduced-motion` respected.
 
 ## Files

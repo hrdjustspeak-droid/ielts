@@ -24,13 +24,13 @@
     const dots = t1.map((_, i) =>
       `<i style="display:block;width:${i + 1 === n ? 40 : 12}px;height:12px;border-radius:6px;background:${i + 1 === n ? 'var(--g)' : '#d2d2d7'}"></i>`).join('');
     s.innerHTML = `
-      <div class="grow phi" style="grid-template-columns:1fr 1.618fr">
+      <div class="grow phi" style="grid-template-columns:580px 1fr;gap:52px">
         <div class="stack">
           <p class="eyebrow r">Task 1 · visual type ${n} / 7</p>
           <h2 class="t-l r">${s.dataset.t1name}</h2>
           <div class="r" style="display:flex;gap:10px;margin-top:52px">${dots}</div>
         </div>
-        <div class="frame r pop" style="padding:28px">
+        <div class="frame r pop" style="padding:20px">
           <div style="width:100%;aspect-ratio:1500/790;overflow:hidden;border-radius:12px">
             <img class="zoomable" src="assets/img/t1-${n}.png" alt="${s.dataset.t1name} example" style="width:100%;max-height:none;margin-top:-22.5%;border-radius:0">
           </div>

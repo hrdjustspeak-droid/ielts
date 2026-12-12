@@ -1,7 +1,7 @@
 /* ==========================================================
    Teaching IELTS — Just Speak
-   Type + space scale: golden ratio (φ = 1.618), base 20px
-   20 · 32 · 52 · 84 · 136 · 220   (half-step 26 for dense tables)
+   Type scale: golden ratio (φ = 1.618), base 26px
+   26 · 42 · 68 · 110 · 178 · 288   (half-step 32 for dense content)
    Motion: Emil Kowalski rules — transform/opacity only,
    strong ease-out, staggered entrances, reduced-motion aware.
    ========================================================== */
@@ -21,13 +21,13 @@
   --fall: #ff3b30;
   --odd: #ff9f0a;
 
-  --f-xs: 20px;
-  --f-s2: 26px;
-  --f-s: 32px;
-  --f-m: 52px;
-  --f-l: 84px;
-  --f-xl: 136px;
-  --f-xxl: 220px;
+  --f-xs: 26px;
+  --f-s2: 32px;
+  --f-s: 42px;
+  --f-m: 68px;
+  --f-l: 110px;
+  --f-xl: 178px;
+  --f-xxl: 288px;
 
   --sp-1: 12px;
   --sp-2: 20px;
@@ -69,7 +69,7 @@ img { display: block; max-width: 100%; }
 /* ---------- slide ---------- */
 .slide {
   position: absolute; inset: 0;
-  padding: var(--sp-6) var(--sp-6) var(--sp-5);
+  padding: var(--sp-5) var(--sp-5) 120px;
   display: flex; flex-direction: column;
   background: var(--bg);
   opacity: 0; visibility: hidden;
@@ -179,7 +179,7 @@ img { display: block; max-width: 100%; }
 /* ---------- brand mark ---------- */
 .brand {
   position: absolute; z-index: 20;
-  left: var(--sp-6); bottom: 44px;
+  left: var(--sp-5); bottom: 44px;
   height: 40px;
   opacity: .95;
   transition: filter 400ms var(--ease-out), opacity 400ms var(--ease-out);
@@ -192,8 +192,8 @@ img { display: block; max-width: 100%; }
 
 .pager {
   position: absolute; z-index: 20;
-  right: var(--sp-6); bottom: 50px;
-  font-size: var(--f-xs); font-weight: 600; letter-spacing: .04em;
+  right: var(--sp-5); bottom: 50px;
+  font-size: 20px; font-weight: 600; letter-spacing: .04em;
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
   transition: color 400ms var(--ease-out);
@@ -318,7 +318,7 @@ table.grid th:first-child { padding-left: 0; }
 /* ---------- fan of papers ---------- */
 .fan { position: relative; display: flex; justify-content: center; align-items: center; gap: var(--sp-4); height: 100%; }
 .fan .frame { padding: 20px; }
-.fan img { max-height: 640px; }
+.fan img { height: 520px; width: auto; max-width: none; }
 
 /* ---------- numbered practice list ---------- */
 .practices { display: grid; gap: 22px; }
@@ -506,3 +506,21 @@ table.grid th:first-child { padding-left: 0; }
 }
 .bul.sm > li { font-size: var(--f-s2); }
 .bul.sm > li + li { margin-top: 12px; }
+
+/* ---------- density pass (bigger type, less dead space) ---------- */
+.vs-col { padding: var(--sp-4) var(--sp-4) var(--sp-3); }
+.vs-col h3 { margin-bottom: var(--sp-2); }
+.vs-col li { font-size: var(--f-s2); padding: 18px 0; }
+table.grid td { padding: 12px 28px; }
+table.grid th { padding-bottom: 12px; }
+.practices { gap: 14px; }
+.practice { padding-bottom: 14px; }
+.step6 { padding: var(--sp-3) var(--sp-3) var(--sp-3); }
+.step6 .n { margin-bottom: var(--sp-2); }
+.checklist .check { font-size: var(--f-s); gap: 22px; }
+.checklist .check .box { width: 40px; height: 40px; }
+.skill { padding: 40px 0; }
+.step6 .n { font-size: var(--f-m); }
+.bul.lg > li { font-size: var(--f-m); line-height: 1.3; font-weight: 500; letter-spacing: -.015em; padding-left: 56px; }
+.bul.lg > li + li { margin-top: var(--sp-3); }
+.bul.lg > li::before { width: 16px; height: 16px; top: .55em; }

@@ -48,6 +48,70 @@
     svg.innerHTML = `<path d="${d}" stroke="#fff" stroke-width=".08" fill="none"/>`;
   });
 
+  /* ---------- ambient light: colour orbs + glass bubbles ----------
+     Deterministic per slide so the deck looks the same every time.
+     Orbs sit at the edges (never behind the reading line); bubbles are
+     small glass spheres that give the translucent cards something to refract. */
+  const rnd = seed => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+  const CORNERS = [[0, -4], [80, -6], [94, 72], [4, 86], [50, 104], [102, 26]];
+  slides.forEach((s, i) => {
+    if (s.classList.contains('divider') || s.querySelector('[data-sunburst]')) return;
+    const R = rnd(i * 7919 + 13);
+    const amb = document.createElement('div');
+    amb.className = 'ambient';
+    amb.setAttribute('aria-hidden', 'true');
+    let html = '';
+    const start = i % CORNERS.length;
+    for (let k = 0; k < 3; k++) {
+      const [x, y] = CORNERS[(start + k * 2) % CORNERS.length];
+      const size = 620 + Math.round(R() * 480);
+      html += `<i class="orb o${(i + k) % 3}" style="left:${x + R() * 8}%;top:${y + R() * 8}%;width:${size}px;height:${size}px;--dx:${Math.round(R() * 120 - 60)}px;--dy:${Math.round(R() * 120 - 60)}px;--t:${38 + Math.round(R() * 20)}s"></i>`;
+    }
+    amb.innerHTML = html;
+    amb._rnd = R;
+    s.prepend(amb);
+  });
+
+  /* Bubbles go only where they touch nothing: placed after fonts and
+     images have laid out, testing candidates against every text line,
+     card and picture on the slide (in 1920×1080 stage units). */
+  const placeBubbles = () => {
+    slides.forEach(s => {
+      const amb = s.querySelector(':scope > .ambient');
+      if (!amb || amb.dataset.placed) return;
+      amb.dataset.placed = '1';
+      const R = amb._rnd;
+      const box = s.getBoundingClientRect();
+      const k = box.width / 1920;
+      const solids = [];
+      s.querySelectorAll('h1,h2,h3,h4,p,li,td,th,img,video,svg,.card,.frame,.stat,.prompt,.vs-col,.part,.note,.rung,.chip,.stair,.socials').forEach(e => {
+        if (e.closest('.ambient')) return;
+        const r = e.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        solids.push([(r.left - box.left) / k, (r.top - box.top) / k, (r.right - box.left) / k, (r.bottom - box.top) / k]);
+      });
+      solids.push([0, 930, 420, 1080], [1560, 940, 1920, 1080]); // logo + pager corners
+      const placed = [];
+      const want = 2 + Math.floor(R() * 2);
+      for (let tries = 0; tries < 60 && placed.length < want; tries++) {
+        const size = 40 + Math.round(R() * 120);
+        const cx = 40 + R() * 1840, cy = 40 + R() * 1000;
+        const pad = 28 + 30; // keep clear of content, plus drift room
+        const hit = solids.some(([a, b, c, d]) =>
+          cx + size / 2 + pad > a && cx - size / 2 - pad < c && cy + size / 2 + pad > b && cy - size / 2 - pad < d);
+        const crowd = placed.some(([x, y, z]) => Math.hypot(x - cx, y - cy) < (z + size) / 2 + 120);
+        if (hit || crowd) continue;
+        placed.push([cx, cy, size]);
+      }
+      amb.insertAdjacentHTML('beforeend', placed.map(([x, y, z]) =>
+        `<b class="bubble" style="left:${(x / 19.2).toFixed(2)}%;top:${(y / 10.8).toFixed(2)}%;width:${z}px;height:${z}px;--dx:${Math.round(R() * 40 - 20)}px;--dy:${Math.round(R() * 50 - 25)}px;--t:${22 + Math.round(R() * 14)}s"></b>`).join(''));
+    });
+  };
+  Promise.all([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true }))
+  ]).then(placeBubbles);
+
   /* ---------- bar chart (modes of transport) ---------- */
   const DATA = {
     bus:  [20, 27.5, 17.5],

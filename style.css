@@ -524,3 +524,155 @@ table.grid th { padding-bottom: 12px; }
 .bul.lg > li { font-size: var(--f-m); line-height: 1.3; font-weight: 500; letter-spacing: -.015em; padding-left: 56px; }
 .bul.lg > li + li { margin-top: var(--sp-3); }
 .bul.lg > li::before { width: 16px; height: 16px; top: .55em; }
+
+/* ==========================================================
+   Materials — ambient light, liquid glass, pills
+   Glass only reads as glass when there is colour behind it,
+   so every light slide gets soft brand-colour orbs at its edges.
+   ========================================================== */
+.ambient { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.orb {
+  position: absolute; border-radius: 50%;
+  margin: 0; transform: translate(-50%, -50%);
+  opacity: .95;
+  animation: drift var(--t, 44s) var(--ease-in-out) infinite alternate;
+  animation-play-state: paused;
+}
+.orb.o0 { background: radial-gradient(circle at 50% 50%, rgba(0,169,130,.5), rgba(0,169,130,.18) 40%, rgba(0,169,130,0) 70%); }
+.orb.o1 { background: radial-gradient(circle at 50% 50%, rgba(47,212,167,.55), rgba(47,212,167,.2) 40%, rgba(47,212,167,0) 70%); }
+.orb.o2 { background: radial-gradient(circle at 50% 50%, rgba(90,200,250,.38), rgba(90,200,250,.12) 40%, rgba(90,200,250,0) 68%); }
+.dark .orb { opacity: .5; }
+.dark .orb.o2 { background: radial-gradient(circle, rgba(0,169,130,.5), rgba(0,169,130,0) 66%); }
+.green .orb { opacity: .5; }
+.green .orb.o0, .green .orb.o2 { background: radial-gradient(circle, rgba(255,255,255,.28), rgba(255,255,255,0) 66%); }
+.green .orb.o1 { background: radial-gradient(circle, rgba(0,56,43,.4), rgba(0,56,43,0) 66%); }
+
+.bubble {
+  position: absolute; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 6%, rgba(255,255,255,0) 18%),
+    radial-gradient(circle at 70% 78%, rgba(255,255,255,.55), rgba(255,255,255,0) 40%),
+    radial-gradient(circle at 50% 50%, rgba(0,169,130,0) 55%, rgba(0,169,130,.18) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75), inset 0 -10px 24px rgba(0,122,94,.12), 0 18px 40px -14px rgba(0,56,43,.28);
+  backdrop-filter: blur(6px) saturate(160%);
+  -webkit-backdrop-filter: blur(6px) saturate(160%);
+  animation: drift var(--t, 28s) var(--ease-in-out) infinite alternate;
+  animation-play-state: paused;
+}
+.dark .bubble, .green .bubble { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.4), inset 0 -10px 24px rgba(0,0,0,.18), 0 18px 40px -14px rgba(0,0,0,.4); }
+.is-active .orb, .is-active .bubble { animation-play-state: running; }
+@keyframes drift {
+  from { transform: translate(-50%, -50%); }
+  to   { transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))); }
+}
+
+/* liquid glass surface */
+.card, .glass {
+  position: relative;
+  background: rgba(255,255,255,.58);
+  backdrop-filter: blur(34px) saturate(180%);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    inset 0 -1px 0 rgba(255,255,255,.25),
+    0 1px 2px rgba(0,56,43,.06),
+    0 30px 70px -30px rgba(0,56,43,.32);
+}
+/* specular rim: bright top-left, fading, catching again bottom-right */
+.card::before, .glass::before, .frame::before, .pill-glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+  background: linear-gradient(140deg, rgba(255,255,255,.95), rgba(255,255,255,.18) 32%, rgba(255,255,255,0) 55%, rgba(255,255,255,.55));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+.frame {
+  position: relative;
+  background: rgba(255,255,255,.5);
+  backdrop-filter: blur(34px) saturate(180%);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  border: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 30px 80px -30px rgba(0,56,43,.35);
+}
+.frame img { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.dark .card, .dark .glass { background: rgba(255,255,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 30px 70px -30px rgba(0,0,0,.6); }
+.green .card, .green .glass, .green .part { background: rgba(255,255,255,.14); backdrop-filter: blur(30px) saturate(160%); -webkit-backdrop-filter: blur(30px) saturate(160%); }
+.part { position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 30px 70px -30px rgba(0,40,30,.45); }
+.part::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; background: linear-gradient(140deg, rgba(255,255,255,.7), rgba(255,255,255,0) 45%, rgba(255,255,255,.35)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+
+/* pills */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 14px;
+  align-self: flex-start; width: fit-content;
+  padding: 12px 26px 12px 20px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(0,169,130,.14), 0 8px 24px -12px rgba(0,56,43,.3);
+  font-size: 22px; letter-spacing: .12em;
+  color: var(--g-deep);
+}
+.eyebrow::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--g); box-shadow: 0 0 0 5px rgba(0,169,130,.16); flex: none; }
+.tc .eyebrow, .eyebrow.tc { align-self: center; }
+.dark .eyebrow { background: rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 0 0 1px rgba(255,255,255,.08); color: var(--g-bright); }
+.dark .eyebrow::before { background: var(--g-bright); box-shadow: 0 0 0 5px rgba(47,212,167,.18); }
+.green .eyebrow { background: rgba(255,255,255,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); color: #fff; }
+.green .eyebrow::before { background: #fff; box-shadow: 0 0 0 5px rgba(255,255,255,.2); }
+.card .eyebrow, .glass .eyebrow, .note .eyebrow { background: rgba(0,169,130,.1); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.note .eyebrow { background: rgba(47,212,167,.14); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 10px 26px; border-radius: 999px;
+  background: var(--g-tint); color: var(--g-deep);
+  font-weight: 700;
+}
+.pager {
+  bottom: 40px; padding: 10px 20px; border-radius: 999px;
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 0 0 1px rgba(0,0,0,.05);
+  color: var(--ink-2);
+}
+.stage[data-theme="green"] .pager, .stage[data-theme="dark"] .pager { background: rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); color: rgba(255,255,255,.85); }
+
+/* component upgrades */
+.skill .c { justify-self: start; padding: 12px 30px; border-radius: 999px; background: rgba(0,169,130,.1); box-shadow: inset 0 0 0 1px rgba(0,169,130,.16); }
+.practice .n, .nlist li::before { color: var(--g); }
+.stat { position: relative; padding: var(--sp-4) var(--sp-4) var(--sp-3); border-radius: var(--r-2); background: rgba(255,255,255,.55); backdrop-filter: blur(34px) saturate(180%); -webkit-backdrop-filter: blur(34px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 30px 70px -30px rgba(0,56,43,.32); }
+.prompt { padding: var(--sp-4) var(--sp-5) var(--sp-4) calc(var(--sp-5) + 12px); border-radius: var(--r-2); background: rgba(255,255,255,.55); backdrop-filter: blur(34px) saturate(180%); -webkit-backdrop-filter: blur(34px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 30px 70px -30px rgba(0,56,43,.32); }
+.prompt::before { left: var(--sp-4); top: var(--sp-4); bottom: var(--sp-4); }
+.rung .bar { box-shadow: inset 0 1px 0 rgba(255,255,255,.8); background: linear-gradient(90deg, rgba(0,169,130,.2), rgba(0,169,130,.08)); border-radius: 999px; }
+.vs-col { position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 30px 70px -30px rgba(0,40,30,.5); }
+.vs-col.acad { background: linear-gradient(160deg, #19c49a, var(--g) 45%, var(--g-deep)); }
+.vs-col.gen { background: linear-gradient(160deg, #3a3a3c, #1d1d1f 55%); }
+.vs-mid { width: 110px; height: 110px; align-self: center; border-radius: 50%; font-size: var(--f-s); background: rgba(255,255,255,.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: inset 0 1px 0 #fff, 0 16px 40px -16px rgba(0,56,43,.35); color: var(--ink-2); }
+.note { position: relative; background: linear-gradient(160deg, #2c2c2e, #1d1d1f); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 70px -30px rgba(0,0,0,.5); }
+.transfer { background: linear-gradient(160deg, #2c2c2e, #1d1d1f); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 30px 70px -30px rgba(0,0,0,.5); }
+.fl li i { border-radius: 999px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .bubble { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .card, .glass, .frame, .stat, .prompt, .eyebrow, .pager, .bubble { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card, .glass, .frame, .stat, .prompt { background: #fff; }
+}
+.dark .bubble {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.7) 0 5%, rgba(255,255,255,0) 16%),
+    radial-gradient(circle at 50% 50%, rgba(47,212,167,.04) 50%, rgba(47,212,167,.28) 100%);
+  box-shadow: inset 0 0 0 1.5px rgba(47,212,167,.45), inset 0 -12px 26px rgba(47,212,167,.16), 0 18px 40px -14px rgba(0,0,0,.5);
+}
+.green .bubble {
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.95) 0 6%, rgba(255,255,255,0) 18%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.04) 50%, rgba(255,255,255,.3) 100%);
+}
+.stat { padding: 44px 34px 32px; }
+table.grid td { padding-top: 10px; padding-bottom: 10px; }
+table.grid td.t-s2 { line-height: 1.35; }
